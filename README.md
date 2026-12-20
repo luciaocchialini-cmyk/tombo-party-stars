@@ -2,7 +2,7 @@
 
 Party game em 3D cartoon: corra, pule e mergulhe por pistas cheias de obstáculos contra 11 bots. Três rodadas eliminatórias até sobrar um campeão com a coroa 👑.
 
-**Jogar:** https://luciaocchialini-cmyk.github.io/tombo-party/
+**Jogar:** https://luciaocchialini-cmyk.github.io/tombo-party-stars/
 
 No iPad/iPhone: abra o link no Safari → Compartilhar → **Adicionar à Tela de Início**.
 No Android (Chrome): menu ⋮ → **Instalar app**.
