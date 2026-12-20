@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Tombo Party</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tombo Party">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#ff4f8b">
+<meta name="description" content="Jogo grátis de festa em 3D! Corra, pule e mergulhe por pistas malucas cheias de obstáculos contra 11 bots. Seja o último de pé e ganhe a coroa. Joga no celular, iPad e PC.">
+<meta name="keywords" content="tombo party, jogo de corrida maluca, party game, jogo 3d grátis, jogo de obstáculos, jogo para celular, jogo para iPad, jogo de navegador">
+<link rel="canonical" href="https://luciaocchialini-cmyk.github.io/tombo-party/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Tombo Party">
+<meta property="og:title" content="🎉 Tombo Party — corrida maluca em 3D!">
+<meta property="og:description" content="Corra, pule e mergulhe por pistas malucas contra 11 bots. Seja o último de pé e ganhe a coroa!">
+<meta property="og:url" content="https://luciaocchialini-cmyk.github.io/tombo-party/">
+<meta property="og:image" content="https://luciaocchialini-cmyk.github.io/tombo-party/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="🎉 Tombo Party — corrida maluca em 3D!">
+<meta name="twitter:description" content="Corra, pule e mergulhe por pistas malucas contra 11 bots. Seja o último de pé e ganhe a coroa!">
+<meta name="twitter:image" content="https://luciaocchialini-cmyk.github.io/tombo-party/og-image.png">
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--pink:#ff4f8b;--yel:#ffd21f;--blue:#3bb8ff;--grn:#5be36a;--pur:#7a4dff;--ink:#1a1024}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#8fd8ff;font-family:Fredoka,system-ui,sans-serif;color:#fff;touch-action:none;overscroll-behavior:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hide{display:none!important}
+.t{font-family:'Lilita One',Fredoka,sans-serif;letter-spacing:.5px;-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:0 4px 0 var(--ink)}
+button{font:inherit;border:0;cursor:pointer;color:#fff}
+.btn{font-family:'Lilita One',sans-serif;font-size:clamp(20px,3.4vmin,30px);padding:.55em 1.3em;border-radius:18px;background:var(--yel);color:var(--ink);border:4px solid var(--ink);box-shadow:0 6px 0 var(--ink);transition:transform .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+.btn.pink{background:var(--pink);color:#fff}
+.btn.blue{background:var(--blue);color:#fff}
+.btn.big{font-size:clamp(28px,5.5vmin,46px);padding:.4em 1.6em}
+
+/* MENU */
+#menu{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 16px)}
+#topbar{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pill{background:rgba(26,16,36,.75);border:3px solid var(--ink);border-radius:30px;padding:6px 14px;font-weight:700;font-size:clamp(16px,2.8vmin,22px);display:flex;gap:6px;align-items:center}
+.icon{width:48px;height:48px;border-radius:14px;background:rgba(26,16,36,.75);border:3px solid var(--ink);font-size:24px}
+.icon.off{opacity:.5}
+#logo{font-size:clamp(46px,11vmin,110px);line-height:.9;text-align:center;margin-top:4px;transform:rotate(-3deg)}
+#logo span{display:block}
+#logo .a{color:var(--yel)}#logo .b{color:var(--pink);font-size:.8em;margin-top:-.05em}
+#menuMid{flex:1;width:100%}
+#charBar{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.arrow{width:58px;height:58px;border-radius:50%;background:var(--blue);border:4px solid var(--ink);box-shadow:0 5px 0 var(--ink);font-size:26px;font-family:'Lilita One'}
+.arrow:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+#charInfo{text-align:center;min-width:200px}
+#charName{font-size:clamp(28px,5vmin,40px)}
+#charDesc{font-weight:600;background:rgba(26,16,36,.6);border-radius:12px;padding:2px 10px;font-size:clamp(13px,2.2vmin,17px)}
+#menuBtns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.ver{position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom) + 4px);font-size:11px;opacity:.6}
+
+/* SELEÇÃO DE MAPA */
+#mapSel{position:fixed;inset:0;background:rgba(26,16,36,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px;overflow:auto}
+#mapSel h2{margin:0;font-size:clamp(30px,6vmin,48px);color:var(--yel)}
+#mapCards{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;max-width:1000px}
+.mapCard{width:min(280px,86vw);border-radius:22px;border:4px solid var(--ink);box-shadow:0 7px 0 var(--ink);padding:14px;text-align:center;color:#fff}
+.mapCard:active{transform:translateY(4px)}
+.mapCard.doce{background:linear-gradient(#ff8fc8,#d65a9a)}
+.mapCard.selva{background:linear-gradient(#7ee05a,#3aa85a)}
+.mapCard.hex{background:linear-gradient(#a98cff,#6a42d6)}
+.mapCard .me{font-size:52px}
+.mapCard .mn{font-family:'Lilita One';font-size:28px;-webkit-text-stroke:1.5px var(--ink);paint-order:stroke fill}
+.mapCard .mt{display:inline-block;background:var(--ink);border-radius:10px;padding:2px 10px;font-weight:700;font-size:13px;margin:4px 0}
+.mapCard .md{font-weight:600;font-size:15px}
+
+/* HUD */
+#hud{position:fixed;inset:0;pointer-events:none}
+#hudTop{position:absolute;top:calc(env(safe-area-inset-top) + 8px);left:0;right:0;display:flex;justify-content:center;gap:8px;align-items:center;padding:0 70px}
+#roundLabel{font-size:clamp(16px,2.8vmin,22px)}
+#hudRight{position:absolute;top:calc(env(safe-area-inset-top) + 8px);right:10px;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+#place{font-size:clamp(34px,7vmin,56px);color:var(--yel);position:absolute;left:12px;top:calc(env(safe-area-inset-top) + 64px)}
+#pauseBtn{position:absolute;left:10px;top:calc(env(safe-area-inset-top) + 8px);pointer-events:auto}
+#specBtn{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);pointer-events:auto}
+#ctrls{position:absolute;inset:0}
+#joyZone{position:absolute;left:0;bottom:0;width:50%;height:70%;pointer-events:auto;touch-action:none}
+#camZone{position:absolute;right:0;top:0;width:50%;height:100%;pointer-events:auto;touch-action:none}
+#joy{position:absolute;width:130px;height:130px;margin:-65px 0 0 -65px;border-radius:50%;background:rgba(255,255,255,.18);border:4px solid rgba(255,255,255,.55);opacity:0;transition:opacity .15s;pointer-events:none}
+#joy.on{opacity:1}
+#knob{position:absolute;left:50%;top:50%;width:62px;height:62px;border-radius:50%;background:rgba(255,255,255,.9);border:4px solid var(--ink);transform:translate(-50%,-50%)}
+.joyHint{position:absolute;left:8%;bottom:14%;width:120px;height:120px;border-radius:50%;border:4px dashed rgba(255,255,255,.4);pointer-events:none}
+.act{position:absolute;border-radius:50%;border:5px solid var(--ink);box-shadow:0 6px 0 var(--ink);pointer-events:auto;touch-action:none;font-family:'Lilita One';display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1}
+.act small{font-size:11px;letter-spacing:-.3px;font-family:Fredoka;font-weight:700}
+.act.press{transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+#btnJump{right:calc(env(safe-area-inset-right) + 28px);bottom:calc(env(safe-area-inset-bottom) + 34px);width:110px;height:110px;background:var(--yel);color:var(--ink);font-size:38px}
+#btnDive{right:calc(env(safe-area-inset-right) + 148px);bottom:calc(env(safe-area-inset-bottom) + 30px);width:84px;height:84px;background:var(--pink);font-size:28px}
+#btnDive small{font-size:9.5px}
+body:not(.touch) #joyZone,body:not(.touch) #btnJump,body:not(.touch) #btnDive,body:not(.touch) .joyHint{display:none}
+#keysHint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:rgba(26,16,36,.6);border-radius:12px;padding:6px 12px;font-weight:600;font-size:14px;white-space:nowrap}
+body.touch #keysHint{display:none}
+
+.banner{position:fixed;left:0;right:0;top:34%;text-align:center;font-family:'Lilita One';font-size:clamp(46px,11vmin,110px);color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 6px 0 var(--ink);pointer-events:none;opacity:0;transform:scale(.4);transition:transform .25s cubic-bezier(.3,1.6,.6,1),opacity .2s}
+.banner.show{opacity:1;transform:scale(1)}
+.banner.good{color:var(--grn)}.banner.bad{color:#ff4f5a}.banner.go{color:var(--yel);font-size:clamp(70px,16vmin,160px)}.banner.num{font-size:clamp(80px,18vmin,180px)}
+
+#intro{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translateX(-50%);width:min(560px,92vw);background:rgba(26,16,36,.85);border:4px solid var(--ink);border-radius:22px;padding:14px 18px;text-align:center;pointer-events:auto}
+#introName{font-size:clamp(30px,6vmin,46px);color:var(--yel)}
+#introDesc{font-weight:600;margin:4px 0}
+#introGoal{display:inline-block;background:var(--pink);border-radius:12px;padding:4px 12px;font-weight:700;margin-top:4px}
+#introSkip{font-size:12px;opacity:.6;margin-top:6px}
+
+#results,#pause{position:fixed;inset:0;background:rgba(26,16,36,.8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px}
+#resTitle{font-size:clamp(34px,7vmin,60px);color:var(--yel);text-align:center}
+#resSub{font-weight:700;font-size:18px;text-align:center}
+#resCoins{font-family:'Lilita One';font-size:28px;color:var(--yel)}
+#resList{width:min(420px,92vw);max-height:42vh;overflow:auto;display:flex;flex-direction:column;gap:4px;background:rgba(0,0,0,.25);border-radius:16px;padding:8px}
+.row{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border-radius:10px;padding:4px 10px;font-weight:700}
+.row.me{background:rgba(255,210,31,.35);outline:2px solid var(--yel)}
+.row.out{opacity:.5}
+.row .pos{width:34px;font-family:'Lilita One'}
+.row .dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink)}
+.row .nm{flex:1}.row .cn{font-size:12px;opacity:.75}
+#resBtns,#pauseBtns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+#pause h2{font-size:48px;margin:0;color:var(--yel)}
+@media (max-height:500px){#resTitle{font-size:34px}#resSub{font-size:15px}#resCoins{font-size:22px}#resList{max-height:36vh}.row{padding:2px 10px}#results{gap:6px}#logo{font-size:44px}#charBar{margin-bottom:6px}.arrow{width:48px;height:48px}#btnJump{width:92px;height:92px}#btnDive{width:66px;height:66px;right:128px}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="menu">
+  <div id="topbar">
+    <div class="pill">🪙 <span id="coins">0</span> &nbsp; 👑 <span id="crowns">0</span></div>
+    <div style="display:flex;gap:8px"><button class="icon" id="btnMusic">🎵</button><button class="icon" id="btnSfx">🔊</button></div>
+  </div>
+  <div id="logo" class="t"><span class="a">TOMBO</span><span class="b">PARTY!</span></div>
+  <div id="menuMid"></div>
+  <div id="charBar">
+    <button class="arrow" id="prevChar">◀</button>
+    <div id="charInfo"><div id="charName" class="t">Pipo</div><div id="charDesc"></div></div>
+    <button class="arrow" id="nextChar">▶</button>
+  </div>
+  <div id="menuBtns">
+    <button class="btn big" id="btnPlay">JOGAR ▶</button>
+    <button class="btn blue" id="btnMaps">🗺️ MAPAS</button>
+  </div>
+  <div class="ver">v1.0</div>
+</div>
+
+<div id="mapSel" class="hide">
+  <h2 class="t">Escolha o mapa</h2>
+  <div id="mapCards"></div>
+  <button class="btn" id="mapBack">◀ Voltar</button>
+</div>
+
+<div id="hud" class="hide">
+  <div id="ctrls">
+    <div id="camZone"></div>
+    <div id="joyZone"><div class="joyHint"></div></div>
+    <div id="joy"><div id="knob"></div></div>
+    <button class="act" id="btnJump">⤒<small>PULAR</small></button>
+    <button class="act" id="btnDive">➶<small>MERGULHAR</small></button>
+    <div id="keysHint">WASD/setas: andar · Espaço: pular · Shift: mergulhar · Q/E ou arrastar: girar câmera</div>
+  </div>
+  <button class="icon" id="pauseBtn">⏸</button>
+  <div id="hudTop"><div class="pill t" id="roundLabel">Rodada</div></div>
+  <div id="hudRight"><div class="pill" id="count">🏁 0/0</div><div class="pill" id="timer">⏱ 0:00</div></div>
+  <div id="place" class="t"></div>
+  <button class="btn blue hide" id="specBtn">👀 Trocar câmera</button>
+</div>
+
+<div id="intro" class="hide">
+  <div id="introName" class="t"></div>
+  <div id="introDesc"></div>
+  <div id="introGoal"></div>
+  <div id="introSkip">toque para pular</div>
+</div>
+
+<div id="banner" class="banner"></div>
+
+<div id="results" class="hide">
+  <div id="resTitle" class="t"></div>
+  <div id="resSub"></div>
+  <div id="resCoins"></div>
+  <div id="resList"></div>
+  <div id="resBtns"><button class="btn pink" id="resMenu">🏠 Menu</button><button class="btn" id="resNext">PRÓXIMA ▶</button></div>
+</div>
+
+<div id="pause" class="hide">
+  <h2 class="t">Pausa</h2>
+  <div id="pauseBtns"><button class="btn" id="resume">▶ Continuar</button><button class="btn pink" id="quit">🏠 Sair</button></div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
